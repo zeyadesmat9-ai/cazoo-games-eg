@@ -1,0 +1,130 @@
+
+/* VOICE: a small Egyptian game studio, cinematic and confident, Arabic first.
+   IDEA: a night-time cinema marquee: each game is a lit poster on a dark wall.
+   PICTURE: real in-game screenshots, full bleed, graded into the night palette.
+   COLOUR and TYPE: canal-night teal-black, bone white, one rust-red signal; Reem Kufi titles, Cairo text.
+   LAYOUT: hero poster -> games wall -> per-game page (story, gallery, downloads, specs). */
+:root{color-scheme:dark;--bg:#0b1213;--bg2:#121b1c;--line:#24302f;--ink:#ece4d4;--mute:#9aa6a1;--accent:#c2412d;--mist:#6f8f8c}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{font-family:"Reem Kufi",Cairo,sans-serif;line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:24px}
+p{margin:0}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,18,19,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Cairo;letter-spacing:.5px}
+.brand svg{width:34px;height:34px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--mute);padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.nav a[aria-current=page],.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--bg2);outline:none}
+/* hero */
+.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(11,18,19,.55) 45%,rgba(11,18,19,.15)),linear-gradient(to left,rgba(11,18,19,.85),transparent 60%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:clamp(40px,7vw,90px)}
+.kicker{color:var(--accent);font-weight:800;margin-bottom:10px}
+.hero h1{font-size:clamp(60px,11vw,132px);margin-bottom:12px}
+.hero p.lead{font-size:clamp(17px,2vw,21px);max-width:560px;color:#ddd5c6}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:800 16px Cairo;text-decoration:none;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;filter:none}
+.band{padding:clamp(40px,6vw,80px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.head p{color:var(--mute);max-width:520px}
+/* games wall */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card .shot{aspect-ratio:16/9;position:relative;overflow:hidden}
+.card .shot img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:18px 20px 22px;display:grid;gap:8px}
+.card .body p{color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#1a2627;color:var(--mist);white-space:nowrap}
+.status{position:absolute;top:12px;inset-inline-start:12px;font:800 13px Cairo;padding:5px 12px;border-radius:99px;background:rgba(11,18,19,.85);border:1px solid var(--line)}
+.status.dev{color:#f0b9ac;border-color:#5a2a22}
+.status.out{color:#b9e3d7;border-color:#284a42}
+/* game page */
+.ghero{position:relative;min-height:min(70vh,640px);display:flex;align-items:flex-end;overflow:hidden}
+.ghero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ghero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,rgba(11,18,19,.4) 55%,rgba(11,18,19,.1))}
+.ghero .wrap{position:relative;z-index:1;width:100%;padding-block:40px}
+.ghero h1{font-size:clamp(52px,9vw,110px);margin:8px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.story p+p{margin-top:14px}
+.story p{font-size:17px;color:#ddd5c6}
+.feat{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.feat li{padding:12px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.side{display:grid;gap:18px;align-content:start}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h3{font-size:20px;margin-bottom:12px}
+.prog{height:10px;border-radius:99px;background:#1b2526;overflow:hidden;margin:10px 0 6px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.steps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.steps li{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute)}
+.steps li.done{color:var(--ink)}
+.steps b{white-space:nowrap;font-weight:600}
+.dl{display:grid;gap:10px}
+.dl .btn{justify-content:space-between;width:100%}
+.dl small{font-weight:600;color:inherit;opacity:.8;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute);width:42%;padding-inline-end:12px}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(86%,720px);margin:0;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.gal figcaption{padding:10px 14px;color:var(--mute);font-size:14px;background:var(--bg2)}
+.galnav{display:flex;gap:8px}
+.galnav button{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.about p{color:#ddd5c6;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat b{display:block;font:700 clamp(30px,4vw,42px) "Reem Kufi";color:var(--accent)}
+.stat span{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.back{display:inline-flex;gap:6px;align-items:center;color:var(--mute);text-decoration:none;font-weight:600;min-height:44px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.cols,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}.hero::after{background:linear-gradient(to top,var(--bg) 8%,rgba(11,18,19,.7) 60%,rgba(11,18,19,.3))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+
+.page-head{padding:clamp(40px,6vw,80px) 0 10px;border-bottom:1px solid var(--line)}
+.page-head p{color:var(--mute);margin-top:10px;max-width:640px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.filters button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);font:600 15px Cairo;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.news{display:grid;gap:18px}
+.post{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.post img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.post .in{padding:18px 20px 20px 0;display:grid;gap:8px;align-content:start}
+.post time{color:var(--accent);font-weight:800;font-size:14px;white-space:nowrap}
+.post p{color:#ddd5c6}
+.form{display:grid;gap:14px;max-width:620px}
+.form label{display:grid;gap:6px;font-weight:600}
+.form input,.form textarea,.form select{font:16px Cairo;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.form input:focus-visible,.form textarea:focus-visible,.form select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.form textarea{min-height:150px;resize:vertical}
+.ok{display:none;padding:16px;border-radius:10px;background:#16302a;border:1px solid #284a42;color:#b9e3d7}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:800;min-height:56px;display:flex;align-items:center}
+details p{padding-bottom:16px;color:#ddd5c6}
+.prose{max-width:760px}.prose h3{margin:28px 0 8px}.prose p,.prose li{color:#ddd5c6}
+.ftr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px}
+.ftr a{display:block;text-decoration:none;color:var(--mute);padding:4px 0}.ftr a:hover{color:var(--ink)}
+.ftr h4{margin:0 0 8px;color:var(--ink);font:800 15px Cairo}
+@media(max-width:600px){.post{grid-template-columns:minmax(0,1fr)}.post .in{padding:0 18px 18px}}
